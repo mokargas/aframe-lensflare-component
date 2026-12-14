@@ -10,7 +10,7 @@ the light source.
 
 **Live demo:** https://mokargas.github.io/aframe-lensflare-component/
 
-[Basic example](examples/basic)
+[Basic example](https://mokargas.github.io/aframe-lensflare-component/examples/basic/)
 
 ## Install
 
