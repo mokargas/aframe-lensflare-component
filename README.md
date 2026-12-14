@@ -1,85 +1,110 @@
 # aframe-lensflare-component
 
-[![Version](http://img.shields.io/npm/v/aframe-lensflare-component.svg?style=flat-square)](https://npmjs.org/package/aframe-lensflare-component) [![License](http://img.shields.io/npm/l/aframe-lensflare-component.svg?style=flat-square)](https://npmjs.org/package/aframe-lensflare-component)
+Lens flares for [A-Frame](https://aframe.io), with an optional built-in light.
+The flare is a screen-space effect with occlusion: it fades when geometry covers
+the light source.
 
-A component to add a configurable lens-flare (and optional light) to an entity that wraps THREE.JS Lensflares.
+- A-Frame 1.7+ (tested on 1.8)
+- WebGL renderer (the flare reads the framebuffer, so WebGPU is not supported)
+- Works in flat mode and in immersive WebXR
 
-Examples: [See Here](https://mokargas.github.io/aframe-lensflare-component)
+[Basic example](examples/basic)
 
-For [A-Frame](https://aframe.io).
+## Install
 
-![Example of Lensflares](https://raw.githubusercontent.com/mokargas/aframe-lensflare-component/master/examples/basic/images/aframe-lensflare-low.gif "Example of Lensflares")
+### Script tag
+
+```html
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script src="https://unpkg.com/aframe-lensflare-component/dist/aframe-lensflare-component.min.js"></script>
+```
+
+### npm
+
+```bash
+npm install aframe aframe-lensflare-component
+```
+
+```js
+import 'aframe'
+import 'aframe-lensflare-component'
+```
+
+## Usage
+
+```html
+<a-scene renderer="toneMapping: ACESFilmic">
+  <a-assets>
+    <img id="flare" src="./images/flare.jpg" crossorigin="anonymous" />
+  </a-assets>
+
+  <a-sphere
+    radius="0.05"
+    material="color: #ffcc66; shader: flat"
+    position="2 2 -4"
+    lensflare="src: #flare; size: 280; position: 0 0 0.06; lightColor: #ffcc66; intensity: 40">
+  </a-sphere>
+</a-scene>
+```
+
+The entity positions the flare. With `relative: true` (the default) the flare and
+its light sit at the entity's local `position` offset; with `relative: false`
+the `position` value is an absolute scene coordinate and the light is added to
+the scene root.
 
 ## API
 
-Property      | Description                                                                                                   | Default Value
-------------- | ------------------------------------------------------------------------------------------------------------- | --------------------
-src           | Asset Image to use                                                                                            | none
-createLight   | Whether to create a light along with this flare                                                               | true
-position      | This is the position of the flare.                                                                            | true
-relative      | Whether to position this flare relative to the parent entity (The position property above becomes an *offset* ) | true
-target        | DOM id of the object to point the Flare's spotlight at                                                        | none
-size          | Size of the flare graphic (Use power of 2 images for best results)                                                                                     | 500
-intensity     | If using `createLight:true`, this is the intensity of the light emitted | 5
-lightType     | If using `createLight:true`, this is a string corresponding to A-Frame light types. Either  'directional', 'point', 'spot'                                                    | 'spot'
-lightColor    | If `createLight:true`, Color of the light and (currently) flare tint                                                                     | 'rgb(255, 255, 255)'
-lightDistance | Distance of the light (if enabled)                                                                            | 500
-lightAngle    | Maximum extent of the light in radians (from its direction). Valid for directional and spotlight type lights                                                  | PI/3
-lightPenumbra | If using `createLight:true`: Percent of the light cone that is attenuated due to penumbra. Takes values between zero and 1. Valid only for spotlights               | 0.077
-lightDecay    | If using `createLight:true`: The amount the light dims along the light's distance                                                          | 1
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | asset | none | Flare texture. Use a selector (`#flare`) or a URL. Required. |
+| `size` | number | `500` | Flare size in pixels. Power-of-two textures work best. |
+| `position` | vec3 | `0 0 0` | Offset from the entity origin, or an absolute position when `relative` is false. |
+| `relative` | boolean | `true` | Attach the flare and light to the entity instead of the scene root. |
+| `createLight` | boolean | `true` | Create a light at the flare position. |
+| `lightType` | string | `spot` | `spot`, `point` or `directional`. |
+| `intensity` | number | `5` | Light intensity. Physical units apply since three r155; use values around 20-60 for point/spot lights at a few metres. |
+| `lightColor` | color | `#ffffff` | Light colour. Also tints the flare unless `flareColor` is set. |
+| `flareColor` | color | `''` | Optional flare tint, independent of the light. Empty follows `lightColor`. |
+| `lightDistance` | number | `4` | Light range for spot and point lights. |
+| `lightAngle` | number | `PI / 3` | Spotlight cone angle, in radians. |
+| `lightPenumbra` | number | `0.077` | Spotlight penumbra, 0-1. |
+| `lightDecay` | number | `1` | Light falloff exponent. Two is physically correct; one matches the original component. |
+| `target` | selector | `''` | Entity the spotlight points at. Without one, the light aims at the scene origin. |
 
-## Installation
+All properties are reactive. Structural changes (`src`, `createLight`, `relative`,
+`lightType`, `target`) rebuild the flare; size, colour, intensity and light
+parameters update in place.
 
-### Browser
+## Events
 
-Install and use by directly including the [browser files](dist):
+| Event | Detail | When |
+| --- | --- | --- |
+| `lensflare-loaded` | `{ flare, light, texture }` | The texture has loaded and the flare is in the scene. |
+| `lensflare-error` | `{ message }` | A missing or unloadable texture, or an unknown target selector. |
 
-```html
-<head>
-  <title>My A-Frame Scene</title>
-  <script src="https://aframe.io/releases/0.5.0/aframe.min.js"></script>
-  <script src="https://unpkg.com/aframe-lensflare-component/dist/aframe-lensflare-component.min.js"></script>
-</head>
+## Notes
 
-<body>
-  <a-scene>
-    <a-assets>
-        <img src="images/flare.jpg" alt="Test Lensflare Asset" id="flare-asset">
-    </a-assets>
-    <a-sky color="#000000"></a-sky>
-    <a-sphere id="flare" radius="0.05" color="red" lensflare="createLight:true; relative: true; src: #flare-asset; position:0.0 0.0 0.06; lightColor:red" position="2 2 -4"></a-sphere>
-    <a-sphere id="flare" radius="0.05" lensflare="createLight:true; relative: true; src: #flare-asset; position:0.0 0.0 0.06" position="0 2 -4"></a-sphere>
-    <a-sphere id="flare" radius="0.05" color="blue" lensflare="createLight:true; relative: true; src: #flare-asset; position:0.0 0.0 0.06; lightColor:blue" position="-2 2 -4"></a-sphere>
+- Three removed the legacy light mode in r155 and moved `Lensflare` out of the
+  core build. The component ships its own flare built on `AFRAME.THREE`, so a
+  script-tag page does not need `three/addons` and does not load a second copy
+  of three.
+- The flare reads the framebuffer, so it needs a real WebGLRenderer. It is
+  skipped in WebGPU mode.
+- Prefer a handful of flares per scene. Each one renders a few extra quads plus
+  a framebuffer read per frame.
+- `intensity` used to be a legacy-light value. Old scenes should scale it by
+  roughly ten (5 becomes about 50).
 
-
-    <a-plane id="ground" position="0 0 -4" rotation="-90 0 0" width="8" height="8" color="#111111" material="metalness: 0.4"></a-plane>
-  </a-scene>
-</body>
-```
-
-<!-- If component is accepted to the Registry, uncomment this. --> <!-- Or with [angle](https://npmjs.com/package/angle/), you can install the proper version of the component straight into your HTML file, respective to your version of A-Frame: ```sh angle install aframe-lensflare-component ``` -->
-
- ### npm
-
-Install via npm:
+## Development
 
 ```bash
-npm install aframe-lensflare-component
+npm install
+npm run dev       # examples at http://localhost:5173
+npm test
+npm run lint
+npm run build     # dist/aframe-lensflare-component{,.min}.js
 ```
 
-Then require and use.
+## Licence
 
-```javascript
-require('aframe');
-require('aframe-lensflare-component');
-
-//Or if supported by your stack (babel, webpack):
-
-import 'aframe';
-import 'aframe-lensflare-component';
-
-```
-
-## TODO
-
-- Seperate Flare colorisation and Light Color
+MIT. Lensflare geometry and shaders are derived from three.js (MIT).

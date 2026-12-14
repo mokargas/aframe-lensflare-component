@@ -1,22 +1,36 @@
 {
   "name": "aframe-lensflare-component",
-  "version": "1.0.3",
-  "description": "A component to add a configurable lens-flare (and optional light) to an entity",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Configurable lens flare (and optional light) component for A-Frame 1.x",
+  "type": "module",
+  "main": "dist/aframe-lensflare-component.js",
+  "module": "index.js",
   "cdn": "dist/aframe-lensflare-component.min.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "default": "./dist/aframe-lensflare-component.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./index.js",
+    "./src/**"
+  ],
   "scripts": {
-    "build": "browserify examples/main.js -o examples/build.js -t babelify",
-    "dev": "budo examples/main.js:build.js --dir examples --port 8000 --live --open",
-    "dist": "webpack",
-    "olddist": "webpack index.js dist/aframe-lensflare-component.js && webpack -p index.js dist/aframe-lensflare-component.min.js",
-    "lint": "semistandard -v | snazzy",
-    "prepublish": "npm run dist",
-    "preghpages": "npm run build && shx rm -rf gh-pages && shx mkdir gh-pages && shx cp -r examples/* gh-pages",
-    "ghpages": "npm run preghpages && ghpages -p gh-pages",
-    "start": "npm run dev",
-    "test": "karma start ./tests/karma.conf.js",
-    "test:firefox": "karma start ./tests/karma.conf.js --browsers Firefox",
-    "test:chrome": "karma start ./tests/karma.conf.js --browsers Chrome"
+    "dev": "vite",
+    "build": "node scripts/build-dist.mjs",
+    "build:demo": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "repository": {
     "type": "git",
@@ -27,50 +41,30 @@
     "aframe-component",
     "aframe-vr",
     "vr",
-    "mozvr",
-    "webvr",
-    "lensflare"
+    "webxr",
+    "lensflare",
+    "flare"
   ],
-  "author": "mo@devlad.com",
+  "author": "Mo Kargas <mo@devlad.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/mokargas/aframe-lensflare-component/issues"
   },
   "homepage": "https://github.com/mokargas/aframe-lensflare-component#readme",
-  "devDependencies": {
-    "aframe": "^0.9.2",
-    "babel-cli": "^6.24.0",
-    "babel-loader": "^6.4.1",
-    "babel-preset-es2015": "^6.24.0",
-    "babelify": "^7.3.0",
-    "browserify": "^13.0.0",
-    "budo": "^8.2.2",
-    "chai": "^3.4.1",
-    "chai-shallow-deep-equal": "^1.3.0",
-    "ghpages": "^0.0.8",
-    "karma": "^0.13.15",
-    "karma-browserify": "^4.4.2",
-    "karma-chai-shallow-deep-equal": "0.0.4",
-    "karma-chrome-launcher": "2.0.0",
-    "karma-env-preprocessor": "^0.1.1",
-    "karma-firefox-launcher": "^0.1.7",
-    "karma-mocha": "^0.2.1",
-    "karma-mocha-reporter": "^1.1.3",
-    "karma-sinon-chai": "^1.3.4",
-    "mocha": "^2.3.4",
-    "randomcolor": "^0.4.4",
-    "semistandard": "^8.0.0",
-    "shelljs": "^0.7.8",
-    "shx": "^0.1.1",
-    "sinon": "^1.17.5",
-    "sinon-chai": "^2.14.0",
-    "snazzy": "^4.0.0",
-    "webpack": "^1.15.0"
+  "engines": {
+    "node": ">=22"
   },
-  "semistandard": {
-    "ignore": [
-      "examples/build.js",
-      "dist/**"
-    ]
+  "peerDependencies": {
+    "aframe": ">=1.7.0 <2.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "aframe": "^1.8.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "^26.1.0",
+    "three": "npm:super-three@0.184.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }
