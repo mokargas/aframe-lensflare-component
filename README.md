@@ -8,6 +8,8 @@ the light source.
 - WebGL renderer (the flare reads the framebuffer, so WebGPU is not supported)
 - Works in flat mode and in immersive WebXR
 
+**Live demo:** https://mokargas.github.io/aframe-lensflare-component/
+
 [Basic example](examples/basic)
 
 ## Install
