@@ -1,10 +1,10 @@
-# aframe-lensflare-component
+﻿# aframe-lensflare-component
 
 Lens flares for [A-Frame](https://aframe.io), with an optional built-in light.
 The flare is a screen-space effect with occlusion: it fades when geometry covers
 the light source.
 
-- A-Frame 1.5+ (tested on 1.8)
+- A-Frame 1.7+ (tested on 1.8)
 - WebGL renderer (the flare reads the framebuffer, so WebGPU is not supported)
 - Works in flat mode and in immersive WebXR
 
@@ -108,3 +108,4 @@ npm run build     # dist/aframe-lensflare-component{,.min}.js
 ## Licence
 
 MIT. Lensflare geometry and shaders are derived from three.js (MIT).
+

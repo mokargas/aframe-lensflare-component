@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "aframe-lensflare-component",
   "version": "2.0.0",
   "description": "Configurable lens flare (and optional light) component for A-Frame 1.x",
@@ -55,7 +55,7 @@
     "node": ">=22"
   },
   "peerDependencies": {
-    "aframe": ">=1.5.0 <2.0.0"
+    "aframe": ">=1.7.0 <2.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -68,3 +68,4 @@
     "vitest": "^5.1.2"
   }
 }
+
