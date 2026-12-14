@@ -1,4 +1,4 @@
-﻿import { build } from 'vite'
+import { build } from 'vite'
 
 const minify = process.env.MIN === '1'
 
@@ -18,4 +18,3 @@ await build({
     }
   }
 })
-

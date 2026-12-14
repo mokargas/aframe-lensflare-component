@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "aframe-lensflare-component",
   "version": "2.0.0",
   "description": "Configurable lens flare (and optional light) component for A-Frame 1.x",
@@ -68,4 +68,3 @@
     "vitest": "^5.1.2"
   }
 }
-

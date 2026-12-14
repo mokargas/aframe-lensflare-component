@@ -1,4 +1,4 @@
-﻿import { createLensflare } from './lensflare.js'
+import { createLensflare } from './lensflare.js'
 
 if (typeof AFRAME === 'undefined') {
   throw new Error('aframe-lensflare-component must be loaded after A-Frame')
@@ -241,4 +241,3 @@ AFRAME.registerComponent('lensflare', {
     this.disposeObjects()
   }
 })
-

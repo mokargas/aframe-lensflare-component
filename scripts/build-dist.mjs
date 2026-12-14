@@ -1,4 +1,4 @@
-﻿import { execFileSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { rename, rm } from 'node:fs/promises'
 
 const run = min => execFileSync(process.execPath, ['scripts/build-one.mjs'], {
@@ -11,4 +11,3 @@ run(true)
 
 await rename('dist/min/aframe-lensflare-component.min.js', 'dist/aframe-lensflare-component.min.js')
 await rm('dist/min', { recursive: true, force: true })
-
